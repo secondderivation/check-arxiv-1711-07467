@@ -1,0 +1,31 @@
+{
+ "_about": "Convention sheet for arXiv:1711.07467v3, committed at V1 before any computation. All labels are conditional on the proxies below (1907-11594 amendment rule).",
+ "model": "Flat-sky SSC (Eqs. 4.8-4.9): Cov_flat = (1/Omega^2) int d^2L/(2pi)^2 |W(L)|^2 sigma_flat(L), sigma_flat(L) = int dchi w(chi)^2 chi^-2 P_L((L+1/2)/chi, z=0). Curved-sky SSC (Eqs. 4.18-4.20): Cov_curved = (1/Omega^2) sum_L b_L0^2 sigma^L, sigma^L = (2/pi) int dp p^2 P_L(p) f^L(p)^2, f^L(p) = int dchi [w(chi) j_L(p chi) + u(chi) j_L''(p chi)], with w = g^2 chi^-2 D P_m R_perp and u = g^2 chi^-2 D P_m R_K/2 at k_ell = (ell+1/2)/chi; l1 = l2 = ell. g(chi) = (3/2) Omega_m (H0/c)^2 chi (chi_S - chi)/(chi_S a), single source z_S = 1, flat LCDM. Ratio R = Cov_curved / Cov_flat.",
+ "proxies": {
+  "_why": "CAMB, the COYOTE emulator and the separate-universe responses used by the paper are not available to A (no network, no released tables). The proxies keep the paper's equations and geometry and replace only the power spectra and responses.",
+  "linear_power": "Eisenstein & Hu (1998) no-wiggle transfer function (T_cmb 2.7255 K) with n_s and sigma8 from the paper (top-hat R = 8 Mpc/h), in place of CAMB.",
+  "Q1": "P_m -> linear P_L(k) D(z)^2; tree-level responses R_1 = 47/21 - n/3, R_K = 8/7 - n (n = dlnP_L/dlnk; G_1 = 26/21, G_K = 8/7 from standard perturbation theory, not printed in this paper); R_perp = R_1 + R_K/6.",
+  "Q2": "as Q1 with R_K = 0 (density-only SSC; no j'' term)."
+ },
+ "numerics": {
+  "ells": [100, 300, 1000], "proxies": ["Q1", "Q2"],
+  "L_switch": [100, 60], "_L_switch": "curved sum uses the exact sigma^L for L <= L_switch (primary 100; reading 60 reported as R_alt_switch) and the Limber sigma_flat(L) above it, up to L_tail (the paper states the two agree at high L; this makes the small-f_sky agreement partly built in, which is why claim B is weak).",
+  "L_tail": 20000,
+  "fsky_grid": [0.001, 0.003, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.35, 0.36, 0.4, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95],
+  "T_cmb": "2.7255", "n_chi": 2400, "p_min": "1e-5", "p_max": "1.2", "n_p": 1600, "p_chunk": 16,
+  "x_up": "120", "x_series": "0.5", "miller_extra": 60,
+  "_bessel": "j_L(x) by upward recurrence for x >= x_up, power series for x < x_series, Miller downward recurrence normalised by sum (2L+1) j_L^2 = 1 otherwise; j_L'' from the Bessel equation. Window b_L0 of the cap analytic (Legendre recurrence), J1 by series (x <= 20) and Hankel asymptotics.",
+  "tol_bessel": "1e-8", "tol_limber": "0.02", "flat_Lmax_over_theta": "80", "n_L_flat": 40001
+ },
+ "control": "C1 control_pass requires: j_L against Gauss-Legendre quadrature of the integral representation at 80 (L, x) points (max abs diff < 1e-8); J1 series vs asymptotic at x = 18, 20, 22 (< 1e-7); cap Parseval sum b_L0^2 / Omega within 0.5 % at f_sky 0.01 and 0.3; exact sigma^L at L = L_switch within 2 % of Limber sigma_flat for every (ell, proxy) column.",
+ "decision": {
+  "about_10pct_band": ["0.05", "0.15"],
+  "claimA": "'underestimates by ~10 %' at f_sky 0.3 (abstract), 0.35-0.4 (body): U1 = R - 1 and U2 = 1 - 1/R; consistent under a proxy if U1 or U2 lies in [0.05, 0.15) for all three ells at f_sky 0.3; reported for 0.35, 0.36, 0.4 too.",
+  "claimB": "'better than 1 % for f_sky <~ 0.01-0.05': |R - 1| < 0.01 at f_sky 0.01 (strict reading) and 0.05 (loose reading).",
+  "claimC": "'turnover at f_sky ~ 0.8': argmax of R over the grid points >= 0.5 lies in [0.7, 0.9].",
+  "claimD": "signs: exact sigma^L / sigma_flat(L) > 1 at low L ('beyond Limber enhances'), and cumulative curved mask power below the flat one at low L for f_sky 0.36 ('mask corrections suppress'). Reported, not scored.",
+  "severity": "Proxy-conditional. If claim A fails under both Q1 and Q2 (including a sign reversal, R < 1), that is an S1 review flag for V5 to re-test with the paper's spectra and responses; it is not a finding at this pass. Claims B-D outside: S0 notes. Documentary differences (f_sky and ell thresholds between abstract, body and conclusions) are S0 editorial at most."
+ },
+ "rounding": "approximate statements compared with the bands above; 15000 deg^2 compared at 2 significant figures.",
+ "out_of_scope": "G and cNG covariance, the 5 % tidal share of the total covariance (needs G + cNG), signal-to-noise, Healpix pixelization, nonlinear spectra and separate-universe responses, off-diagonal l1 != l2."
+}

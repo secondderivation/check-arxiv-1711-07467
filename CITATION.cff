@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the reviewed paper as well as this check."
+title: "Second Derivation review of 1711.07467v3"
+version: 0.1.0-rc1
+authors:
+  - name: Second Derivation
+url: https://github.com/secondderivation/check-arxiv-1711-07467
+references:
+  - type: article
+    title: "Complete super-sample lensing covariance in the response approach"
+    authors:
+      - name: "A. Barreira"
+      - name: "E. Krause"
+      - name: "F. Schmidt"
+    doi: 10.1088/1475-7516/2018/06/015
+    url: https://arxiv.org/abs/1711.07467v3
